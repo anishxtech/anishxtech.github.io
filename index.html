@@ -389,7 +389,7 @@ section { padding-block: 72px; }
 .ticker { position: relative; overflow: hidden; padding: 18px 0; border-top: 1px solid var(--line);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.ticker-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.ticker-track { display: flex; width: max-content; animation: marquee 36s linear infinite; }
 .ticker:hover .ticker-track { animation-play-state: paused; }
 .ticker-set { display: flex; gap: 40px; padding-right: 40px; }
 .ticker-set span { display: inline-flex; align-items: center; gap: 40px; font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: var(--faint); white-space: nowrap; transition: color .2s; }
@@ -473,15 +473,7 @@ section { padding-block: 72px; }
 @media (prefers-reduced-motion: reduce) {
   .ring { --p: var(--v) !important; }
   .meter em { width: calc(var(--v) / 4 * 100%) !important; }
-  .ticker-track { animation: none !important; }
 }
-
-.privacy { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; max-width: 72ch; }
-.privacy h2 { font-size: 1.35rem; margin-bottom: 10px; }
-.privacy p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
-.privacy p:last-child { margin-bottom: 0; }
-.privacy a { color: var(--accent); text-underline-offset: 3px; }
-#privacy { padding-block: 48px 64px; }
 
 /* ============================================================
    Motion: entrance + scroll reveal (JS-enhanced only)
@@ -540,6 +532,8 @@ section { padding-block: 72px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* the tech strip keeps moving even with reduced motion, as requested */
+  .ticker .ticker-track { animation: marquee 36s linear infinite !important; }
   .js .reveal, .js .hero-in > *, .js .code-wrap, .js .code .ln { opacity: 1 !important; transform: none !important; }
   .timeline .rail { --fill: 1; }
 }
@@ -590,7 +584,7 @@ section { padding-block: 72px; }
     <div class="code-wrap">
       <div class="code" id="codeCard" aria-label="Profile summary written as code">
         <div class="code-bar"><i></i><i></i><i></i><span>anish.ts</span><span class="tab">TypeScript</span></div>
-<pre><span class="ln" style="--i:0"><span class="k">const</span> anish = {</span><span class="ln" style="--i:1">  handle: <span class="s">"anishxtech"</span>,</span><span class="ln" style="--i:2">  role:   <span class="s">"Software engineer"</span>,</span><span class="ln" style="--i:3">  since:  <span class="n">2024</span>,</span><span class="ln" style="--i:4">  focus:  [<span class="s">"web apps"</span>, <span class="s">"Flutter"</span>, <span class="s">"testing"</span>],</span><span class="ln" style="--i:5">  values: [<span class="s">"simplicity"</span>, <span class="s">"speed"</span>, <span class="s">"craft"</span>],</span><span class="ln" style="--i:6">  github: <a href="https://github.com/anishxtech" target="_blank" rel="noopener">"github.com/anishxtech"</a>,</span><span class="ln" style="--i:7">  <span class="d">// say hello</span></span><span class="ln" style="--i:8">  open:   <span class="k">true</span>,</span><span class="ln" style="--i:9">};<i class="caret" aria-hidden="true"></i></span></pre>
+<pre><span class="ln" style="--i:0"><span class="k">const</span> anish = {</span><span class="ln" style="--i:1">  handle: <span class="s">"anishxtech"</span>,</span><span class="ln" style="--i:2">  role:   <span class="s">"Software engineer"</span>,</span><span class="ln" style="--i:3">  since:  <span class="n">2023</span>,</span><span class="ln" style="--i:4">  focus:  [<span class="s">"web apps"</span>, <span class="s">"Flutter"</span>, <span class="s">"testing"</span>],</span><span class="ln" style="--i:5">  values: [<span class="s">"simplicity"</span>, <span class="s">"speed"</span>, <span class="s">"craft"</span>],</span><span class="ln" style="--i:6">  github: <a href="https://github.com/anishxtech" target="_blank" rel="noopener">"github.com/anishxtech"</a>,</span><span class="ln" style="--i:7">  <span class="d">// say hello</span></span><span class="ln" style="--i:8">  open:   <span class="k">true</span>,</span><span class="ln" style="--i:9">};<i class="caret" aria-hidden="true"></i></span></pre>
       </div>
     </div>
   </div>
@@ -772,22 +766,11 @@ section { padding-block: 72px; }
       </ul>
     </div>
   </section>
-  <!-- Privacy (Color Tap Rush): keep this id, it is linked from Google Play -->
-  <section id="privacy">
-    <div class="label"><div class="label-inner"><span class="num">07</span><span class="bar"></span>Privacy</div></div>
-    <div>
-      <article class="privacy reveal">
-        <h2>Color Tap Rush privacy</h2>
-        <p>Color Tap Rush shows ads served by Google AdMob. AdMob may collect device identifiers and usage data to show and measure ads, as described in <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising policies</a>. The game does not ask for or store personal information.</p>
-        <p>Questions or feedback: use the developer contact email on the Google Play listing, or message me on any of the links above.</p>
-      </article>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr">2026</span> anishxtech · <a class="to-top" href="#privacy">Privacy</a></span>
+    <span>© <span id="yr">2026</span> anishxtech</span>
     <a class="to-top" href="#top">Back to top <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
   </div>
 </footer>
